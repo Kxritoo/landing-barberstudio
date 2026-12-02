@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarCheck2, Check, ImagePlus, Scissors, Wallet, MessageCircle } from "lucide-react";
+import { CalendarCheck2, Check, Scissors, Wallet, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCop, plans, trialDays, whatsappUrl } from "@/lib/barberstudio";
 import shopAsset from "@/assets/barberstudio-shop.png.asset.json";
@@ -7,6 +7,7 @@ import serviceScreenshot from "@/assets/reserva-servicio-barbero.png.asset.json"
 import dateScreenshot from "@/assets/reserva-fecha-datos.png.asset.json";
 import agendaScreenshot from "@/assets/agenda-del-dia.png.asset.json";
 import walkInScreenshot from "@/assets/turno-rapido-walk-in.png.asset.json";
+import assistantScreenshot from "@/assets/asistente-ingresos-turnos.png.asset.json";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
 
 export const Route = createFileRoute("/")({
@@ -117,10 +118,9 @@ function Index() {
                     { src: walkInScreenshot.url, alt: "Turno rápido: registro de un cliente sin cita", width: 662, height: 941 },
                   ]} />
                 ) : (
-                  <div className="screenshot-space" role="img" aria-label={`Espacio para Pantallazo ${index + 1}`}>
-                    <ImagePlus aria-hidden="true" />
-                    <span>Espacio para Pantallazo {index + 1}</span>
-                  </div>
+                  <ScreenshotGallery label="Pantallazo 3: asistente de ingresos y turnos" images={[
+                    { src: assistantScreenshot.url, alt: "Asistente IA: consulta de ingresos y turnos del día", width: 410, height: 340 },
+                  ]} />
                 )}
               </article>
             ))}
