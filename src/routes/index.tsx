@@ -5,6 +5,8 @@ import { formatCop, plans, trialDays, whatsappUrl } from "@/lib/barberstudio";
 import shopAsset from "@/assets/barberstudio-shop.png.asset.json";
 import serviceScreenshot from "@/assets/reserva-servicio-barbero.png.asset.json";
 import dateScreenshot from "@/assets/reserva-fecha-datos.png.asset.json";
+import agendaScreenshot from "@/assets/agenda-del-dia.png.asset.json";
+import walkInScreenshot from "@/assets/turno-rapido-walk-in.png.asset.json";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
 
 export const Route = createFileRoute("/")({
@@ -108,6 +110,11 @@ function Index() {
                   <ScreenshotGallery label="Pantallazo 1: reserva de turno" images={[
                     { src: serviceScreenshot.url, alt: "Reserva de turno: selección del servicio y del barbero", width: 663, height: 798 },
                     { src: dateScreenshot.url, alt: "Reserva de turno: selección de fecha y hora y datos del cliente", width: 662, height: 702 },
+                  ]} />
+                ) : index === 1 ? (
+                  <ScreenshotGallery label="Pantallazo 2: agenda y turno rápido" images={[
+                    { src: agendaScreenshot.url, alt: "Agenda del día: turnos por barbero y estado del corte", width: 660, height: 943 },
+                    { src: walkInScreenshot.url, alt: "Turno rápido: registro de un cliente sin cita", width: 662, height: 941 },
                   ]} />
                 ) : (
                   <div className="screenshot-space" role="img" aria-label={`Espacio para Pantallazo ${index + 1}`}>
