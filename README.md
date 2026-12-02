@@ -1,24 +1,32 @@
-# Fresh Fade Contact Studio
+# 💈 BarberStudio — Landing Page Comercial
 
-Implement exactly the screenshot and nothing else
+Página de aterrizaje oficial de **BarberStudio**, plataforma SaaS multiempresa para el agendamiento de citas, gestión de barberos, control de caja diaria y asistente interno con inteligencia artificial para barberías independientes en Colombia.
 
-This project was built with [Lovable](https://lovable.dev).
+---
 
-## Build with Lovable
+## 🎯 Objetivo de la Landing
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/751d1682-6c20-453b-9f11-ed1e432d56f2).
+Presentar la propuesta de valor de BarberStudio de forma clara y directa para dueños y administradores de barberías (1 a 5 sillas), permitiéndoles conocer el producto y activar su prueba gratuita de 14 días mediante contacto directo por WhatsApp.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+### Estructura en 6 bloques
+1. **La promesa:** Titular y subtítulo enfocados en eliminar cruces de horario y pérdida de turnos.
+2. **El dolor:** Identificación real del problema del cuaderno y los mensajes sin responder en horas pico.
+3. **Tres beneficios clave:** Cero cruces de horario, recuperación de cortes perdidos y control diario de caja.
+4. **La prueba (Cómo funciona en 3 pasos):** Capturas reales de la aplicación en funcionamiento con vista ampliable (*Lightbox*).
+5. **Precios claros:** Plan Básico (`$59.900 COP/mes`) y Plan Pro con IA (`$89.900 COP/mes`), ambos con 14 días gratis sin tarjeta de crédito.
+6. **Llamado a la acción:** Botones directos a WhatsApp con mensaje prellenado.
 
-## Development
+---
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## 🔗 Enlaces del proyecto
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+* **Landing Page comercial:** [landing-barberstudio.vercel.app](https://landing-barberstudio.vercel.app/)
+* **Aplicación web BarberStudio:** [barber-studio-brown.vercel.app](https://barber-studio-brown.vercel.app/)
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+* **Frontend:** React + TypeScript + Vite
+* **Estilos:** Tailwind CSS (diseño *mobile-first* oscuro con acentos dorados)
+* **Despliegue:** GitHub + Vercel
