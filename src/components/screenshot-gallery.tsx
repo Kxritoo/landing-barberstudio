@@ -14,12 +14,14 @@ export function ScreenshotGallery({ images, label }: { images: Screenshot[]; lab
   return (
     <div className="screenshot-space screenshot-gallery" aria-label={label}>
       {images.map((image) => (
-        <Dialog key={image.src}>
+        <div className="screenshot-item" key={image.src}>
+        <Dialog>
           <DialogTrigger asChild>
             <Button variant="ghost" className="screenshot-trigger" aria-label={`Ampliar: ${image.alt}`}>
               <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
             </Button>
           </DialogTrigger>
+          <span className="screenshot-hint"><Expand aria-hidden="true" />Toca para ampliar</span>
           <DialogPortal>
             <DialogOverlay className="screenshot-overlay" />
             <Content className="screenshot-lightbox" aria-describedby={undefined}>
@@ -33,8 +35,8 @@ export function ScreenshotGallery({ images, label }: { images: Screenshot[]; lab
             </Content>
           </DialogPortal>
         </Dialog>
+        </div>
       ))}
-      <span className="screenshot-hint"><Expand aria-hidden="true" />Toca para ampliar</span>
     </div>
   );
 }
