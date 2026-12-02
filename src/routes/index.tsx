@@ -3,6 +3,8 @@ import { CalendarCheck2, Check, ImagePlus, Scissors, Wallet, MessageCircle } fro
 import { Button } from "@/components/ui/button";
 import { formatCop, plans, trialDays, whatsappUrl } from "@/lib/barberstudio";
 import shopAsset from "@/assets/barberstudio-shop.png.asset.json";
+import serviceScreenshot from "@/assets/reserva-servicio-barbero.png.asset.json";
+import dateScreenshot from "@/assets/reserva-fecha-datos.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,10 +103,17 @@ function Index() {
               <article className="step" key={text}>
                 <h3 className="step-number">Paso {index + 1}</h3>
                 <p>{text}</p>
-                <div className="screenshot-space" role="img" aria-label={`Espacio para Pantallazo ${index + 1}`}>
-                  <ImagePlus aria-hidden="true" />
-                  <span>Espacio para Pantallazo {index + 1}</span>
-                </div>
+                {index === 0 ? (
+                  <div className="screenshot-space screenshot-pair" aria-label="Pantallazo 1: reserva de turno">
+                    <img src={serviceScreenshot.url} alt="Reserva de turno: selección del servicio y del barbero" width={663} height={798} loading="lazy" />
+                    <img src={dateScreenshot.url} alt="Reserva de turno: selección de fecha y hora y datos del cliente" width={662} height={702} loading="lazy" />
+                  </div>
+                ) : (
+                  <div className="screenshot-space" role="img" aria-label={`Espacio para Pantallazo ${index + 1}`}>
+                    <ImagePlus aria-hidden="true" />
+                    <span>Espacio para Pantallazo {index + 1}</span>
+                  </div>
+                )}
               </article>
             ))}
           </div>
