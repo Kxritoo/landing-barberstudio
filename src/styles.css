@@ -96,12 +96,20 @@
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 44px; }
 .step-number { display: flex; align-items: center; gap: 15px; color: var(--primary); margin-bottom: 20px; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
 .step-number::after { content: ""; height: 1px; background: var(--border); flex: 1; }
-.step { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.step { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
 .step p { min-height: 155px; line-height: 1.8; font-size: 17px; }
 .screenshot-space { min-height: 320px; height: 320px; border: 1px dashed var(--border); border-radius: 8px; background: var(--card); display: flex; flex-direction: column; gap: 17px; align-items: center; justify-content: center; color: var(--muted-foreground); margin-top: 24px; font-size: 14px; }
 .screenshot-space svg { width: 36px; height: 36px; opacity: .5; stroke-width: 1.2; }
-.screenshot-pair { flex-direction: row; gap: 10px; padding: 12px; border-style: solid; border-color: var(--gold-border); overflow: hidden; }
-.screenshot-pair img { display: block; width: calc((100% - 10px) / 2); min-width: 0; height: 100%; object-fit: contain; border-radius: 4px; }
+.steps .screenshot-space { height: auto; }
+.screenshot-space.screenshot-gallery { justify-content: flex-start; gap: 12px; padding: 10px; border-style: solid; border-color: var(--gold-border); }
+.screenshot-trigger { display: block; width: 100%; height: auto; padding: 0; overflow: hidden; border-radius: 4px; cursor: zoom-in; }
+.screenshot-trigger img { display: block; width: 100%; height: auto; }
+.screenshot-hint { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
+.screenshot-hint svg { width: 14px; height: 14px; opacity: 1; stroke-width: 1.5; }
+.screenshot-overlay { background: color-mix(in oklch, var(--background) 92%, transparent); }
+.screenshot-lightbox { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 51; width: max-content; max-width: calc(100vw - 32px); padding-top: 48px; outline: none; }
+.screenshot-lightbox > img { display: block; width: auto; height: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 96px); object-fit: contain; border-radius: 4px; }
+.screenshot-close { position: absolute; top: 0; right: 0; width: 40px; height: 40px; }
 .pricing-heading { text-align: center; }
 .pricing-heading .section-topline { justify-content: center; }
 .trial { margin: 24px auto 0; max-width: 740px; color: var(--muted-foreground); font-size: 18px; }
