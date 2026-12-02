@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the marketing experience in the index route as a single static page; contact actions are external links, so no authentication or backend is needed.
+- Centralize plan amounts and limits in a browser-safe data module and verify them with focused tests; keep commercial facts consistent across the page.
+- Define visual styles and semantic color tokens in src/styles.css, and use the shared Button variant for WhatsApp CTAs; keep the visual system consistent.
