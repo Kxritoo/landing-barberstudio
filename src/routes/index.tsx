@@ -141,7 +141,7 @@ function Index() {
       </main>
 
       <footer className="footer">
-        <p className="page-width">BarberStudio · Desarrollado por Karol Juliana Trejos · WhatsApp: +57 300 000 0000 · 2026</p>
+        <p className="page-width">BarberStudio · Desarrollado por Karol Juliana Trejos Carmona · WhatsApp: +57 3023683672 · 2026</p>
       </footer>
     </div>
   );
