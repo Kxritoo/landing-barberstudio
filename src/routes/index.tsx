@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { CalendarCheck2, Check, Scissors, Wallet, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCop, plans, trialDays, whatsappUrl } from "@/lib/barberstudio";
@@ -51,8 +52,9 @@ const steps = [
 ];
 
 function Index() {
+  const [touchedCard, setTouchedCard] = useState<string | null>(null);
   return (
-    <div>
+    <div onTouchStart={() => setTouchedCard(null)}>
       <header className="header page-width">
         <a href="#inicio" className="brand" aria-label="BarberStudio">
           <Scissors className="brand-mark" strokeWidth={1.6} aria-hidden="true" />
@@ -84,7 +86,7 @@ function Index() {
         <section className="section page-width" aria-label="Tres tarjetas de beneficios">
           <div className="benefits">
             {benefits.map(({ icon: Icon, title, text }) => (
-              <article className="benefit" key={title}>
+              <article className={`benefit ${touchedCard === title ? "card-touched" : ""}`} key={title} onTouchStart={(event) => { event.stopPropagation(); setTouchedCard(title); }}>
                 <div className="icon-tile"><Icon size={24} strokeWidth={1.6} aria-hidden="true" /></div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -98,7 +100,7 @@ function Index() {
           <h2 id="pasos">Cómo funciona en <span className="text-primary">3 pasos</span></h2>
           <div className="steps">
             {steps.map((text, index) => (
-              <article className="step" key={text}>
+              <article className={`step ${touchedCard === text ? "card-touched" : ""}`} key={text} onTouchStart={(event) => { event.stopPropagation(); setTouchedCard(text); }}>
                 <h3 className="step-number">Paso {index + 1}</h3>
                 <p>{text}</p>
                 {index === 0 ? (
@@ -129,7 +131,7 @@ function Index() {
           </div>
           <div className="plans">
             {plans.map((plan) => (
-              <article className={`plan ${plan.recommended ? "plan-recommended" : ""}`} key={plan.id}>
+              <article className={`plan ${touchedCard === plan.id ? "card-touched" : ""}`} key={plan.id} onTouchStart={(event) => { event.stopPropagation(); setTouchedCard(plan.id); }}>
                 <div className="plan-header">
                   <h3>{plan.name}</h3>
                   {plan.recommended && <span className="recommended">Recomendado</span>}
