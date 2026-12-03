@@ -57,6 +57,7 @@
 @layer base {
   * { border-color: var(--border); }
   html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  html, body { overflow-x: hidden; }
   body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 17px; line-height: 1.65; }
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; }
@@ -101,10 +102,10 @@
 .screenshot-space { min-height: 320px; height: 320px; border: 1px dashed var(--border); border-radius: 8px; background: var(--card); display: flex; flex-direction: column; gap: 17px; align-items: center; justify-content: center; color: var(--muted-foreground); margin-top: 24px; font-size: 14px; }
 .screenshot-space svg { width: 36px; height: 36px; opacity: .5; stroke-width: 1.2; }
 .steps .screenshot-space { height: auto; }
-.screenshot-space.screenshot-gallery { align-self: start; min-height: 0; height: auto; justify-content: flex-start; gap: 12px; padding: 10px; border-style: solid; border-color: var(--gold-border); }
-.screenshot-item { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-.screenshot-trigger { display: block; width: 100%; height: auto; padding: 0; overflow: hidden; border-radius: 4px; cursor: zoom-in; }
-.screenshot-trigger img { display: block; width: 100%; height: auto; }
+.screenshot-space.screenshot-gallery { align-self: start; width: 100%; min-width: 0; max-width: 100%; min-height: 0; height: auto; justify-content: flex-start; gap: 12px; padding: 10px; border-style: solid; border-color: var(--gold-border); }
+.screenshot-item { width: 100%; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.screenshot-trigger { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; padding: 0; overflow: hidden; border-radius: 4px; cursor: zoom-in; }
+.screenshot-trigger img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
 .screenshot-hint { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
 .screenshot-hint svg { width: 14px; height: 14px; opacity: 1; stroke-width: 1.5; }
 .screenshot-overlay { background: color-mix(in oklch, var(--background) 92%, transparent); }
@@ -142,6 +143,11 @@
   .step p { min-height: 210px; }
   .plan { padding: 26px; }
   .plan-description { min-height: 185px; }
+}
+@media (max-width: 767px) {
+  .steps { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .step { width: 100%; max-width: 100%; }
+  .step p { min-height: 0; }
 }
 @media (max-width: 640px) {
   .page-width { width: calc(100% - 40px); }

@@ -34,3 +34,4 @@ use the editor.
 - Centralize plan amounts and limits in a browser-safe data module and verify them with focused tests; keep commercial facts consistent across the page.
 - Define visual styles and semantic color tokens in src/styles.css, and use the shared Button variant for WhatsApp CTAs; keep the visual system consistent.
 - Render step screenshots through the shared ScreenshotGallery with Radix dialogs and design-system buttons; this keeps stacked images and accessible enlargement consistent across steps.
+- Serve the hero and step screenshots from committed public/ files using root-relative URLs so external hosting does not depend on Lovable's asset proxy.

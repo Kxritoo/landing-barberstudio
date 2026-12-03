@@ -2,12 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CalendarCheck2, Check, Scissors, Wallet, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCop, plans, trialDays, whatsappUrl } from "@/lib/barberstudio";
-import shopAsset from "@/assets/barberstudio-shop.png.asset.json";
-import serviceScreenshot from "@/assets/reserva-servicio-barbero.png.asset.json";
-import dateScreenshot from "@/assets/reserva-fecha-datos.png.asset.json";
-import agendaScreenshot from "@/assets/agenda-del-dia.png.asset.json";
-import walkInScreenshot from "@/assets/turno-rapido-walk-in.png.asset.json";
-import assistantScreenshot from "@/assets/asistente-ingresos-turnos.png.asset.json";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
 
 export const Route = createFileRoute("/")({
@@ -69,7 +63,7 @@ function Index() {
 
       <main>
         <section id="inicio" className="hero" aria-labelledby="promesa">
-          <img className="hero-photo" src={shopAsset.url} alt="Un barbero atendiendo a un cliente en una barbería de barrio" fetchPriority="high" />
+          <img className="hero-photo" src="/barberstudio-shop.png" alt="Un barbero atendiendo a un cliente en una barbería de barrio" fetchPriority="high" />
           <div className="hero-content page-width">
             <h1 id="promesa">Llena tus sillas <span className="text-primary">sin cruces de horario</span> ni cuadernos</h1>
             <p className="hero-copy">La app para barberías en Colombia donde tus clientes agendan en 30 segundos desde su celular y tú controlas tus turnos y tu caja diaria sin perder clientes por WhatsApp.</p>
@@ -109,17 +103,17 @@ function Index() {
                 <p>{text}</p>
                 {index === 0 ? (
                   <ScreenshotGallery label="Pantallazo 1: reserva de turno" images={[
-                    { src: serviceScreenshot.url, alt: "Reserva de turno: selección del servicio y del barbero", width: 663, height: 798 },
-                    { src: dateScreenshot.url, alt: "Reserva de turno: selección de fecha y hora y datos del cliente", width: 662, height: 702 },
+                    { src: "/reserva-servicio-barbero.png", alt: "Reserva de turno: selección del servicio y del barbero", width: 663, height: 798 },
+                    { src: "/reserva-fecha-datos.png", alt: "Reserva de turno: selección de fecha y hora y datos del cliente", width: 662, height: 702 },
                   ]} />
                 ) : index === 1 ? (
                   <ScreenshotGallery label="Pantallazo 2: agenda y turno rápido" images={[
-                    { src: agendaScreenshot.url, alt: "Agenda del día: turnos por barbero y estado del corte", width: 660, height: 943 },
-                    { src: walkInScreenshot.url, alt: "Turno rápido: registro de un cliente sin cita", width: 662, height: 941 },
+                    { src: "/agenda-del-dia.png", alt: "Agenda del día: turnos por barbero y estado del corte", width: 660, height: 943 },
+                    { src: "/turno-rapido-walk-in.png", alt: "Turno rápido: registro de un cliente sin cita", width: 662, height: 941 },
                   ]} />
                 ) : (
                   <ScreenshotGallery label="Pantallazo 3: asistente de ingresos y turnos" images={[
-                    { src: assistantScreenshot.url, alt: "Asistente IA: consulta de ingresos y turnos del día", width: 410, height: 340 },
+                    { src: "/asistente-ingresos-turnos.png", alt: "Asistente IA: consulta de ingresos y turnos del día", width: 410, height: 340 },
                   ]} />
                 )}
               </article>
